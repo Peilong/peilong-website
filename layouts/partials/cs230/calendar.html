@@ -1,0 +1,34 @@
+{{- /* One clan's calendar file as text. Input: dict "data" "events" "clan" "leader". */ -}}
+{{- $d := .data -}}{{- $clan := .clan -}}{{- $leader := .leader -}}
+{{- $stamp := printf "%sT000000Z" (replace $d.updated "-" "") -}}
+{{- $start := printf "%s00" (replace $d.coach_start ":" "") -}}
+{{- $L := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//CS 230//Project Tracker//EN" "CALSCALE:GREGORIAN" "METHOD:PUBLISH" (printf "X-WR-CALNAME:CS 230 Projects, Clan %d" $clan) "X-WR-TIMEZONE:America/New_York" "REFRESH-INTERVAL;VALUE=DURATION:PT12H" "X-PUBLISHED-TTL:PT12H" -}}
+{{- $L = $L | append "BEGIN:VTIMEZONE" "TZID:America/New_York" "BEGIN:DAYLIGHT" "DTSTART:20070311T020000" "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU" "TZOFFSETFROM:-0500" "TZOFFSETTO:-0400" "TZNAME:EDT" "END:DAYLIGHT" "BEGIN:STANDARD" "DTSTART:20071104T020000" "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU" "TZOFFSETFROM:-0400" "TZOFFSETTO:-0500" "TZNAME:EST" "END:STANDARD" "END:VTIMEZONE" -}}
+{{- range .events -}}
+  {{- $mine := or (eq (len .clans) 0) (in .clans $clan) -}}
+  {{- if eq .kind "out" }}{{ $mine = false }}{{ end -}}
+  {{- if and (eq .kind "huddle") (not $leader) }}{{ $mine = false }}{{ end -}}
+  {{- if $mine -}}
+    {{- $day := replace .date "-" "" -}}
+    {{- $title := "" }}{{ $note := "" }}{{ $mins := "" -}}
+    {{- if eq .kind "huddle" }}{{ $title = printf "CS 230 P%s Leader Huddle" .n }}{{ $note = "Leaders only. 20 minutes." }}{{ $mins = "PT20M" }}{{ end -}}
+    {{- if eq .kind "visit" }}{{ $title = printf "CS 230 P%s clan visit" .n }}{{ $note = "Bug Hunt, then the Raid. Everyone comes." }}{{ $mins = "PT45M" }}{{ end -}}
+    {{- if eq .kind "retake" }}{{ $title = printf "CS 230 P%s retake night" .n }}{{ $note = "Only if your leader booked you a retake." }}{{ $mins = "PT20M" }}{{ end -}}
+    {{- if eq .kind "due" }}{{ $title = printf "CS 230 Project %s due" .n }}{{ end -}}
+    {{- if eq .kind "class" }}{{ $title = printf "CS 230 P%s Bug Hunt in class" .n }}{{ $note = "The retake is at the end of the same class." }}{{ end -}}
+    {{- $L = $L | append "BEGIN:VEVENT" (printf "UID:%s-%s-clan%d@cs230.peilong.github.io" (lower .p) .kind $clan) (printf "DTSTAMP:%s" $stamp) (printf "SUMMARY:%s" $title) -}}
+    {{- if $mins -}}
+      {{- $L = $L | append (printf "DTSTART;TZID=America/New_York:%sT%s" $day $start) (printf "DURATION:%s" $mins) -}}
+      {{- with $d.place }}{{ $L = $L | append (printf "LOCATION:%s" (replace . "," "\\,")) }}{{ end -}}
+    {{- else -}}
+      {{- $L = $L | append (printf "DTSTART;VALUE=DATE:%s" $day) (printf "DTEND;VALUE=DATE:%s" (((time .date).AddDate 0 0 1).Format "20060102")) "TRANSP:TRANSPARENT" -}}
+    {{- end -}}
+    {{- with $note }}{{ $L = $L | append (printf "DESCRIPTION:%s" (replace . "," "\\,")) }}{{ end -}}
+    {{- range (cond (ne $mins "") (slice "-P1D" "-PT1H") (slice "-PT30H" "-PT6H")) -}}
+      {{- $L = $L | append "BEGIN:VALARM" "ACTION:DISPLAY" (printf "DESCRIPTION:%s" $title) (printf "TRIGGER:%s" .) "END:VALARM" -}}
+    {{- end -}}
+    {{- $L = $L | append "END:VEVENT" -}}
+  {{- end -}}
+{{- end -}}
+{{- $L = $L | append "END:VCALENDAR" "" -}}
+{{- return (delimit $L "\r\n") -}}

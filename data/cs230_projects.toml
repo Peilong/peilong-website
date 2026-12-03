@@ -1,0 +1,60 @@
+# CS 230 project dates. The Project Tracker page (/courses/cs230/projects/) and its calendar files are built from this
+# file, so change dates here only. This repo is public: never add student names, scores or the raid results.
+
+term = "Spring 2027"
+updated = "2026-12-03"        # change this when you edit dates
+semester_start = "2027-01-11"
+
+coach_start = "20:00"         # visits, huddles and retakes all start at this time
+place = "Esbenshade 281"      # where Coding Coaches meet. Empty = not shown.
+
+# Paste the Microsoft Forms link between the quotes. Empty = the button is hidden.
+raid_form_url = "https://forms.cloud.microsoft/r/vfkFfNH6ib"
+
+# Which clans come on the first, second and third visit night of every project.
+nights = [ [1, 2], [3, 4], [5, 6] ]
+
+[[projects]]
+id = "P1"
+name = "Basic gates"
+out = "2027-01-26"
+huddle = "2027-02-03"
+due = "2027-02-09"
+visits = ["2027-02-10", "2027-02-11", "2027-02-15"]
+retake = "2027-02-16"
+
+[[projects]]
+id = "P2"
+name = "ALU"
+out = "2027-02-09"
+huddle = "2027-02-22"
+due = "2027-03-09"
+visits = ["2027-03-10", "2027-03-11", "2027-03-14"]
+retake = "2027-03-15"
+
+[[projects]]
+id = "P3"
+name = "Memory"
+out = "2027-03-09"
+huddle = "2027-03-17"
+due = "2027-03-23"
+visits = ["2027-03-24", "2027-03-29", "2027-03-30"]
+retake = "2027-03-31"
+
+[[projects]]
+id = "P4"
+name = "Assembly"
+out = "2027-03-30"
+huddle = "2027-04-07"
+due = "2027-04-13"
+visits = ["2027-04-14", "2027-04-15", "2027-04-18"]
+retake = "2027-04-21"
+
+# Project 5 has no raid. Everyone takes the Bug Hunt, and the retake, in class on the due date.
+[[projects]]
+id = "P5"
+name = "The Hack computer"
+out = "2027-04-13"
+huddle = "2027-04-22"
+due = "2027-04-27"
+in_class = "2027-04-27"

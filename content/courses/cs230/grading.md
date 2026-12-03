@@ -41,80 +41,104 @@ Grades will be computed by rounding numerical percentages to the nearest integer
 
 ## Signature Team Projects
 
-This course organizes students into "Clans" where a Leader earns a full-letter grade boost for successful team oversight, but all members share a collective fate during random "Audits." In these audits, the instructor picks 1–2 members to explain the project's logic; if they pass, the entire Clan receives 100%, but a failure caps the entire group's grade at that individual's performance level. This system emphasizes total team mastery, rewarding the fastest successful group with "Gold Status" exam points and allowing Clans to "boot" non-contributing members via a 60% majority vote. For more details, read on.
+You build the five projects in a "Clan" of four. Working chips are worth 20% of each project. The rest comes from showing that you understand them: a short individual quiz called the Bug Hunt, and a Raid in which a Coach questions randomly picked members. When everyone in the Clan does well, everyone gains. All dates are on the [Project Tracker](/courses/cs230/projects/).
 
-### 1. Clan Formation & Leadership
+### 1. How Each Project Is Graded
 
-- **Structure:** Each Clan consists of one Leader and 3–4 Members.
-- **The Draft (Quiz 0):** On Day 1, students complete *Quiz 0* to nominate a Leader and a Co-leader. Self-nominations are allowed.
+| Part | Who Earns It | How It Is Graded |
+|------|--------------|------------------|
+| **Working Chips (20%)** | The whole Clan | The supplied tests run automatically on the Clan’s submission. |
+| **Bug Hunt (50%)** | Each student | A 15-minute supervised Canvas quiz, scored automatically. |
+| **Raid (30%)** | The whole Clan | Three randomly picked members each answer one part about the Clan’s work. |
+
+The Bug Hunt and the Raid happen together in one Clan Visit during Coaching hours (Section 5).
+
+**Project 5 is different.** It has no Raid. The Bug Hunt counts 60% and the working chips count 40%.
+
+
+### 2. Clan Formation & Leadership
+
+- **Structure:** Each Clan has 4 students, including one Leader.
+- **The Draft (Quiz 0):** On Day 1, students complete *Quiz 0* to nominate a Leader and a Co-leader. You may nominate yourself.
 - **Succession:**  
-  - In the event of a tie, the Instructor decides.  
+  - In a tie, the Instructor decides.  
   - The runner-up becomes the Co-leader.  
-  - If the primary Leader is disqualified (e.g., fails an audit or loses status), the Co-leader automatically assumes the role and perks.
+  - If the Leader steps down or is replaced, the Co-leader takes over the role and earns the perks from then on.
 
 
-### 2. The “Gatekeeper” Perks
+### 3. The Clan Leader
 
-Leaders are the backbone of the course. In recognition of their workload, they receive:
+The Leader is the Clan’s contact person and its first teacher. Leaders do not grade or sign off on anyone.
 
-- **The Prestige Perk:** A one-letter grade increase on the final weighted grade (e.g., B → A).
+- **The Job:** Submit the Clan’s work, pass on messages, book retakes, and attend the Leader Huddle.
+- **The Leader Huddle:** Before each deadline, all Leaders meet with a Coach for 20 minutes to go over the hardest chips and how to explain them. A Leader who misses two Huddles without notice is replaced by the Co-leader.
+- **The Prestige Perk:** Each time the Clan earns a **Full Clear** (Section 4), the Leader earns **+2 points on the final course grade**. Five Full Clears add up to 10 points, a whole letter grade.
 - **Leadership Endorsement:** A formal recommendation letter from the Instructor upon request for any positions.
-- **The Qualification Requirement:**  
-  - Leaders must pass their own *Check-off* with a Coach/Instructor **one week prior** to each project deadline.  
-  - Failure to qualify results in demotion to Co-leader.
 
 
-### 3. The Member Sign-Off Process
+### 4. Learning Together
 
-Once a Leader is qualified, they check off members using a [**Digital Sign-Off Card (MS Forms)**](https://forms.office.com/r/VW3bnyaAsF).
+Everyone in the Clan gains when the member who is struggling most catches up.
 
-- **Explanation Phase:** The member presents a truth table and a hand-drawn diagram.
-- **Stress Test:** The Leader asks Instructor-provided “what-if” logic questions.
-- **Validity Window:** Sign-offs are valid only until one week after the project due date.
-- **Accountability:**  
-  - If a Leader signs off on a student who later fails an Instructor Audit, the Leader permanently loses Leader status.
-
-
-### 4. The Raid: Random Audit Grading
-
-Once the Clan is marked *Ready*, the **Raid** begins:
-
-- **Selection:** The Instructor/Coach randomly selects 1–2 signed-off members (excluding booted members) for a face-to-face explanation.
-- **The Win:** If the selected member(s) pass, the entire Clan earns **100%**.
-- **The Risk (Grade Cap):**  
-  - If a selected member fails, the entire Clan’s grade is capped at that member’s demonstrated performance level  
-    (e.g., 60% mastery → Clan grade capped at 60%).
+- **The Full Clear:** If **every member scores 80% or higher on the Bug Hunt**, each member gets **+5% on that project**. Retakes count.
+- **The Study Guide:** Everyone gets the project’s question bank when the project is released. Share it and practice together. The Raid draws on it, adds what-if questions you haven’t seen, and allows no notes.
+- **Ask Your Leader First:** Bring questions about the project to your Leader before you go to a Coach. If that doesn’t settle it within a day, see a Coach together. You can always go straight to a Coach or the Instructor if you prefer.
+- **Explain, Don’t Hand Over:** Leaders and members help by asking questions and drawing diagrams, not by sending finished code.
 
 
-### 5. The Booting Policy: Clan Protection
+### 5. The Clan Visit
 
-To prevent inactive members from jeopardizing the Clan’s audit grade, Clans may remove members.
+After each project is due, your Clan comes to one assigned Coaching evening. Plan on 45 minutes.
 
-- **Requirement:** A booting request must be approved by more than **60%** of the Clan  
-  (e.g., 3 of 4 members, or 3 of 5).
-- **Process:**  
-  - The Leader submits an official *Booting Request Email* to the Instructor describing the member’s lack of participation or mastery.
-- **Instructor Audit:**  
-  - The Instructor investigates. If approved, the booted member is excluded from the Clan’s Random Audit for that project.
+- **The Schedule:** The Instructor assigns your evenings at the start of the semester. Two Clans come each evening at 8:00 PM.
+- **Bug Hunt First:** All members take it at the same time. Then each Clan is raided.
+- **Absences:** Email the Instructor **before** the visit if you can’t come. If you miss the visit, you take the Bug Hunt on retake night, and that is your only try. If your absence is excused, the Instructor arranges a second one.
+- **Project 5:** There is no visit. The Bug Hunt and the retake are both held in class on the due date.
+
+
+### 6. The Bug Hunt: Individual Check
+
+A Bug Hunt gives you code like the code your Clan just built, with bugs planted in it.
+
+- **The Challenge:** Work out what the code really does, find where it fails, and fix it.
+- **The Rules:** You work **alone, with no notes, phones, AI tools or other windows**. A Coach supervises the room and enters the access code. Each student gets randomly drawn questions. A quiz taken outside a supervised session counts as 0%.
+- **The Retake:** You may take it a **second time** on retake night, with newly drawn questions. Your Leader books it for you. The higher score counts.
+
+
+### 7. The Raid: Random Audit Grading
+
+The Raid takes about 12 minutes and has three parts: draw and explain a chip, answer a what-if question, and answer a concept question.
+
+- **The Selection:** For each part, a die roll picks a **different member** (excluding booted members). Nobody knows in advance who will be picked or which question comes up.
+- **The Score:** Each part is worth 0 to 2 points. The total sets the level that the **whole Clan** receives (Section 10). The Raid never lowers anyone’s Bug Hunt score.
+- **No-Shows:** If the die picks a member with an unexcused absence, that part scores 0. If the absence is excused, the Coach rolls again.
+- **The Review:** Coaches never decide an Unsatisfactory result. The Instructor follows up on those and on any result a Clan disputes.
+
+
+### 8. The Booting Policy: Clan Protection
+
+To prevent inactive members from dragging down the Clan’s grade, Clans may remove members.
+
+- **Requirement:** A booting request must be approved by **at least 60%** of the Clan (3 of 4 members).
+- **Process:** The Leader submits an official *Booting Request Email* to the Instructor describing the member’s lack of participation or mastery.
+- **Instructor Audit:** The Instructor investigates. If approved, the booted member is excluded from the Clan’s Raid and Full Clear for that project.
 - **Consequences:**  
   - The booted member receives **0%** for the project.  
   - To rejoin the Clan for the next project, the student must demonstrate **100% mastery** of the missed content to the Instructor in a private session before the next project starts.
 
 
-### 6. Gold Status (The Speed Bonus)
+### 9. Gold Status (The Speed Bonus)
 
-- **Reward:** For each project, the first Clan to submit a flawless package and complete all sign-offs earns **Gold Status**.
+- **Reward:** For each project, the first Clan whose submission passes every supplied test earns **Gold Status**.
 - **Perk:** **+2 extra points** on the next exam for all Clan members.
-- **The Steal:**  
-  - If a Gold Status Clan fails its Audit, the status is revoked and awarded to the next fastest successful Clan.
+- **The Steal:** If a Gold Status Clan scores below Proficient in its Raid, the status goes to the next fastest Clan.
 
 
-### 7. Grading Rubric: The Raid Audit
+### 10. Grading Rubric: The Raid
 
-| Performance Level | Requirement for the Randomly Selected Member | Clan Result |
-|------------------|----------------------------------------------|-------------|
-| **Mastery (100%)** | Explains the gate logic, truth table, and passes the Stress Test flawlessly. | Full Credit (100%) |
-| **Proficient (85%)** | Understands the general logic but misses one nuance in the stress test. | Grade capped at 85% |
-| **Developing (70%)** | Can show working code but struggles to explain the hand-drawn diagram. | Grade capped at 70% |
-| **Unsatisfactory (<50%)** | Cannot explain the logic or truth table; clear evidence of copying. | Zero Credit / Academic Integrity Review |
-
+| Level and Points | What the Picked Members Showed Together | Clan’s Raid Score |
+|------------------|-----------------------------------------|-------------------|
+| **Mastery (6 points)** | All three parts right, with no hints. | 100% |
+| **Proficient (4–5 points)** | Mostly right, with a hint or a small slip. | 85% |
+| **Developing (2–3 points)** | Some parts right, but real gaps in explaining the design. | 70% |
+| **Unsatisfactory (0–1 point)** | Could not explain the Clan’s own work. | Instructor review: as low as 0%, and possible academic integrity review |
