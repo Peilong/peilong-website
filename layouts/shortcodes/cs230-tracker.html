@@ -1,0 +1,125 @@
+{{- /* CS 230 Project Tracker (content/courses/cs230/projects.md). All dates come from data/cs230_projects.toml. */ -}}
+{{- $d := site.Data.cs230_projects -}}
+{{- $events := partial "cs230/events.html" $d -}}
+{{- $css := resources.Get "courses/cs230/tracker.css" | fingerprint -}}
+{{- $js := resources.Get "courses/cs230/tracker.js" | fingerprint -}}
+{{- $clans := slice }}{{ range $d.nights }}{{ range . }}{{ $clans = $clans | append . }}{{ end }}{{ end -}}
+{{- $files := dict -}}
+{{- range $c := $clans -}}
+  {{- $a := resources.FromString (printf "courses/cs230/projects/clan-%d.ics" $c) (partial "cs230/calendar.html" (dict "data" $d "events" $events "clan" $c "leader" false)) -}}
+  {{- $b := resources.FromString (printf "courses/cs230/projects/clan-%d-leader.ics" $c) (partial "cs230/calendar.html" (dict "data" $d "events" $events "clan" $c "leader" true)) -}}
+  {{- $files = merge $files (dict (printf "c%d" $c) $a.Permalink (printf "c%dl" $c) $b.Permalink) -}}
+{{- end -}}
+{{- $clock := (time (printf "2000-01-01T%s:00Z" $d.coach_start)).Format "3:04 PM" -}}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<div class="pt" id="project-tracker" data-clock="{{ $clock }}" data-place="{{ $d.place }}">
+  <div class="pt-who" data-needs-js hidden>
+    <label for="pt-clan">Show dates for</label>
+    <select id="pt-clan">
+      <option value="">every clan</option>
+      {{ range $clans }}<option value="{{ . }}">Clan {{ . }}</option>
+      {{ end }}
+    </select>
+    <label class="pt-check"><input type="checkbox" id="pt-leader"> I’m a clan leader</label>
+  </div>
+
+  <section class="pt-next" data-needs-js hidden aria-labelledby="pt-next-h">
+    <h2 id="pt-next-h">Next up</h2>
+    <ol data-next aria-live="polite"></ol>
+  </section>
+
+  <section aria-labelledby="pt-time-h">
+    <h2 id="pt-time-h">Project timeline</h2>
+    <div class="pt-bar" data-needs-js hidden>
+      <select id="pt-project" aria-label="Project">
+        {{ range $d.projects }}<option value="{{ .id }}">Project {{ replace .id "P" "" }}: {{ .name }}</option>
+        {{ end }}
+      </select>
+      <p class="pt-status" data-status aria-live="polite"></p>
+      <div class="pt-move">
+        <button type="button" data-move="-1" aria-label="Earlier dates"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button type="button" data-today>Today</button>
+        <button type="button" data-move="1" aria-label="Later dates"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    {{- /* One strip per project, one column per day. The script shows a single project; without it, all five are listed. */ -}}
+    {{- range $k, $p := $d.projects }}
+    {{- $end := .due }}{{ with .retake }}{{ $end = . }}{{ end }}
+    {{- $from := (time .out).AddDate 0 0 -14 }}{{ if eq $k 0 }}{{ $from = (time $d.semester_start).AddDate 0 0 -10 }}{{ end }}
+    {{- $total := add 15 (div (sub (time $end).Unix $from.Unix) 86400) }}
+    {{- $x0 := div (sub (time .out).Unix $from.Unix) 86400 }}
+    {{- $x1 := div (sub (time .due).Unix $from.Unix) 86400 }}
+    <article class="pt-project" data-project="{{ .id }}" data-from="{{ $from.Format "2006-01-02" }}" data-out="{{ .out }}" data-due="{{ .due }}">
+      <h3 data-no-js>Project {{ replace .id "P" "" }}: {{ .name }}</h3>
+      <div class="pt-scroller" tabindex="0" role="group" aria-label="Project {{ replace .id "P" "" }} timeline">
+        <div class="pt-strip" style="--n:{{ $total }}">
+          <div class="pt-days" aria-hidden="true">
+            {{- range $i := seq 0 (sub $total 1) }}{{ $day := $from.AddDate 0 0 $i }}{{ $wd := $day.Format "Mon" }}
+            {{- if or (eq $i 0) (eq $day.Day 1) }}
+            {{- $len := sub (((($day.AddDate 0 0 (int (sub 1 $day.Day))).AddDate 0 1 0).AddDate 0 0 -1).Day) (sub $day.Day 1) }}{{ if gt (add $i $len) $total }}{{ $len = sub $total $i }}{{ end }}
+            <div class="pt-month" style="--i:{{ $i }};--w:{{ $len }}"><span>{{ $day.Format "January" }}</span></div>
+            {{- end }}
+            <div class="pt-day{{ if in (slice "Sat" "Sun") $wd }} is-weekend{{ end }}{{ if eq $wd "Sun" }} is-sunday{{ end }}" data-day="{{ $day.Format "2006-01-02" }}" style="--i:{{ $i }}"><span>{{ $wd }}</span><b>{{ $day.Day }}</b></div>
+            {{- end }}
+          </div>
+          <div class="pt-low" aria-hidden="true"></div>
+          <div class="pt-high" aria-hidden="true" style="--i:{{ $x0 }};--w:{{ add 1 (sub $x1 $x0) }}"><span class="pt-fill"></span></div>
+          <ol class="pt-events">
+            {{- range where $events "p" .id }}{{ if not (and (eq .kind "due") $p.in_class) }}
+            {{- $high := in (slice "out" "huddle" "due" "class") .kind }}
+            <li class="{{ if $high }}on-high{{ else }}on-low{{ end }}" data-kind="{{ .kind }}" data-date="{{ .date }}" data-clans="{{ delimit .clans "," }}" style="--i:{{ div (sub (time .date).Unix $from.Unix) 86400 }}">
+              <time class="pt-sr" datetime="{{ .date }}">{{ (time .date).Format "Monday, January 2" }}:</time>
+              <b>{{ if eq .kind "out" }}Project out{{ else if eq .kind "huddle" }}Leader Huddle{{ else if eq .kind "due" }}Due{{ else if eq .kind "class" }}Due and Bug Hunt{{ else if eq .kind "retake" }}Retake night{{ else }}<span data-who>Clans {{ delimit .clans ", " }}</span> visit{{ end }}</b>
+            </li>
+            {{- end }}{{ end }}
+          </ol>
+        </div>
+      </div>
+    </article>
+    {{- end }}
+    <p class="pt-small">The line is high while your clan is building the project. The marks after that are evenings with a Coach.</p>
+  </section>
+
+  <section class="pt-explain">
+{{ .Inner | markdownify }}
+  </section>
+
+  <section aria-labelledby="pt-cal-h">
+    <h2 id="pt-cal-h">Get reminders</h2>
+    <p>Add your clan’s dates to your own calendar. If a date changes, your calendar updates by itself.</p>
+    <p data-cal-empty data-needs-js hidden>Choose your clan at the top of this page first.</p>
+    <p class="pt-buttons" data-cal hidden>
+      <a class="pt-btn" data-cal-link="outlook" target="_blank" rel="noopener">Add to Outlook</a>
+      <a class="pt-btn" data-cal-link="google" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <a class="pt-btn" data-cal-link="apple">Add to Apple Calendar</a>
+    </p>
+    <p class="pt-small">Then turn on notifications for that calendar in your app. Calendars added this way are often silent at first.</p>
+    <noscript><ul>{{ range $clans }}<li><a href="{{ index $files (printf "c%d" .) }}">Clan {{ . }}</a> (<a href="{{ index $files (printf "c%dl" .) }}">leader</a>)</li>{{ end }}</ul></noscript>
+  </section>
+
+  <section class="pt-coach" aria-labelledby="pt-coach-h" id="coaches">
+    <h2 id="pt-coach-h">For Coaches</h2>
+    {{- with $d.raid_form_url }}
+    <p class="pt-buttons"><a class="pt-btn pt-btn-main" href="{{ . }}" target="_blank" rel="noopener">Submit raid results</a></p>
+    <p>Send one form for each clan, right after its raid. You’ll need to sign in with your Etown account.</p>
+    {{- end }}
+    <p data-coach-next data-needs-js hidden></p>
+    <p>Every evening starts at {{ $clock }}{{ with $d.place }} in {{ . }}{{ end }}.</p>
+    <details><summary>All coaching evenings</summary>
+    <div class="pt-scroll"><table class="pt-nights">
+      <thead><tr><th scope="col">Evening</th><th scope="col">What happens</th><th scope="col">Who comes</th></tr></thead>
+      <tbody>
+        {{- range $events }}{{ if in (slice "huddle" "visit" "retake") .kind }}
+        <tr data-night="{{ .date }}"><td>{{ (time .date).Format "Mon, Jan 2" }}</td><td>{{ .p }} {{ if eq .kind "huddle" }}Leader Huddle{{ else if eq .kind "visit" }}clan visits{{ else }}retakes{{ end }}</td><td>{{ if eq .kind "huddle" }}All leaders{{ else if eq .kind "visit" }}Clans {{ delimit .clans " and " }}{{ else }}Students with a booked retake{{ end }}</td></tr>
+        {{- end }}{{ end }}
+      </tbody>
+    </table></div>
+    </details>
+  </section>
+
+  <script type="application/json" data-json>{{ dict "events" $events "files" $files | jsonify | safeJS }}</script>
+</div>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

@@ -1,0 +1,14 @@
+{{- /* Every dated event in data/cs230_projects.toml as one list, used by the page, its script and the calendar files. */ -}}
+{{- $d := . -}}
+{{- $events := slice -}}
+{{- range $d.projects -}}
+  {{- $p := .id -}}
+  {{- $n := replace .id "P" "" -}}
+  {{- with .out }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "out" "date" . "clans" slice) }}{{ end -}}
+  {{- with .huddle }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "huddle" "date" . "clans" slice) }}{{ end -}}
+  {{- with .due }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "due" "date" . "clans" slice) }}{{ end -}}
+  {{- range $i, $v := .visits }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "visit" "date" $v "clans" (index $d.nights $i)) }}{{ end -}}
+  {{- with .retake }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "retake" "date" . "clans" slice) }}{{ end -}}
+  {{- with .in_class }}{{ $events = $events | append (dict "p" $p "n" $n "kind" "class" "date" . "clans" slice) }}{{ end -}}
+{{- end -}}
+{{- return (sort $events "date") -}}
