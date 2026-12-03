@@ -37,8 +37,9 @@ Grades will be computed by rounding numerical percentages to the nearest integer
 | B+ | 87-89  | C  | 73-76 | D- | 60-62 |
 | B  | 83-86  | C- | 70-72 | F  | 0-59  |
 
-```Note that Canvas does not offer accurate calculation of your final weighted grade (e.g. the two midterm exams do not weigh equally), so students must compute their average by using the Canvas scores with the weights listed above.
-```
+{{% alert note %}}
+Note that Canvas does not offer accurate calculation of your final weighted grade (e.g. the two midterm exams do not weigh equally), so students must compute their average by using the Canvas scores with the weights listed above.
+{{% /alert %}}
 
 ## In-class Team Labs
 
